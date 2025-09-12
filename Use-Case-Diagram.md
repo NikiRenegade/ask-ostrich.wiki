@@ -3,5 +3,6 @@
 
 
 ## Минимальный Use Case Diagram
-<img width="990" height="1371" alt="Ask Ostrich Use Case Diagram (minimum)" src="https://github.com/user-attachments/assets/fde218da-758d-48f2-bcb1-45e7be4b291a" />
+![Ask Ostrich Use Case Diagram (minimum) (2)](https://github.com/user-attachments/assets/e2b9ce49-41a6-4e2d-9924-da2ba008bd94)
+
 
