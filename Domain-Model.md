@@ -2,9 +2,9 @@
 <img width="927" height="1116" alt="Ask Ostrich" src="https://github.com/user-attachments/assets/46c887c4-b084-4441-80e7-30bfe4dc2cf7" />
 
 
-# 📌 Полное описание доменной модели (обновлённое)
+# Полное описание доменной модели
 
-## 1️⃣ SecurityService
+## SecurityService
 
 ### User
 Хранит информацию о пользователе.
@@ -31,7 +31,7 @@
 
 ---
 
-## 2️⃣ WorkspaceService
+## WorkspaceService
 
 ### Workspace
 Рабочее пространство для организации опросов.
@@ -58,7 +58,7 @@
 
 ---
 
-## 3️⃣ SurveyService
+## SurveyService
 
 ### Survey
 Опрос или тест, может быть личным (`WorkspaceId=null`) или в Workspace.
@@ -74,7 +74,7 @@
 
 ---
 
-## 4️⃣ QuestionService
+## QuestionService
 
 ### Question
 Вопрос опроса/теста.
@@ -98,7 +98,7 @@
 
 ---
 
-## 5️⃣ ResponseService
+## ResponseService
 
 ### SurveyResponse
 Попытка пользователя пройти опрос.
@@ -116,7 +116,7 @@
 
 ---
 
-## 6️⃣ Взаимодействие ролей
+## Взаимодействие ролей
 
 | Роль               | Создание опроса | Ответы на вопросы | Просмотр результатов | Управление Workspace |
 |-------------------|----------------|-----------------|--------------------|--------------------|
