@@ -1,5 +1,6 @@
-# Domain Model UML
-<img width="927" height="1116" alt="Ask Ostrich" src="https://github.com/user-attachments/assets/4e1f3f8b-5a4e-4a83-a124-6a90d40814da" />
+# Domain
+<img width="927" height="1116" alt="Ask Ostrich" src="https://github.com/user-attachments/assets/ec7f8b9b-0334-44a3-b0d7-39d9bf0dfcbb" />
+ Model UML
 
 
 # Полное описание доменной модели
@@ -102,7 +103,7 @@
 
 ## 5. ResponseService
 
-### SurveyResponse
+### Response
 Попытка пользователя пройти опрос.
 
 **Поля:**  
@@ -119,7 +120,7 @@
 ### Answer
 Ответ пользователя на вопрос.
 
-**Поля:** `Id`, `SurveyResponseId`, `QuestionId`, `QuestionOptionId?`, `ValueText`  
+**Поля:** `Id`, `ResponseId`, `QuestionId`, `QuestionOptionId?`, `Value`  
 **FK:** `SurveyResponseId → SurveyResponse.Id`, `QuestionId → Question.Id`, `QuestionOptionId → QuestionOption.Id`
 
 > Не хранит правильность — определяется через `QuestionOption` при необходимости.
