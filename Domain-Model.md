@@ -43,7 +43,6 @@
 
 - **PK:** `(WorkspaceId, UserId)`
 - **FK:** `WorkspaceId → Workspace.Id`, `UserId → User.Id`
-- Поле `Role` — роль пользователя в Workspace (например, модератор, участник).
 
 ---
 
