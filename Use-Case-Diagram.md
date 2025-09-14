@@ -1,5 +1,6 @@
 ## Максимальный Use Case Diagram
-![Ask Ostrich Use Case Diagram (maximum)](https://github.com/user-attachments/assets/230346ba-c054-4176-9c1f-84f72736c3ac)
+![Ask Ostrich Use Case Diagram (maximum)](https://github.com/user-attachments/assets/ce437a74-5dc3-449f-8847-ab9ba2999665)
+
 
 
 ## Минимальный Use Case Diagram
