@@ -4,16 +4,16 @@
 
 # Полное описание доменной модели
 
-## SecurityService
+## 1. SecurityService
 
 ### User
 Хранит информацию о пользователе.
 
 **Поля:**
 - `Id: UUID` — PK, уникальный идентификатор
-- `UserName: string` — обязательное, до 256 символов
+- `UserName: string` — обязательное, 3–50 символов, только буквы, цифры, `_` и `.`
 - `Email: string` — обязательное, до 256 символов
-- `PhoneNumber: string` — необязательное
+- `PhoneNumber: string` — необязательное, до 25 символов
 - `FirstName: string` — обязательное, 1–150 символов
 - `LastName: string` — обязательное, 1–150 символов
 
@@ -31,7 +31,7 @@
 
 ---
 
-## WorkspaceService
+## 2. WorkspaceService
 
 ### Workspace
 Рабочее пространство для организации опросов.
@@ -39,7 +39,7 @@
 **Поля:** `Id`, `Name`, `CreatedAt`, `CreatedBy`, `UpdatedAt`, `UpdatedBy`, `DeletedAt`  
 **FK:** `CreatedBy/UpdatedBy → User.Id`
 
-### Workspace
+### WorkspaceUser
 Связь пользователя с Workspace.
 
 - **PK:** `(WorkspaceId, UserId)`
@@ -58,13 +58,15 @@
 
 ---
 
-## SurveyService
+## 3. SurveyService
 
 ### Survey
 Опрос или тест, может быть личным (`WorkspaceId=null`) или в Workspace.
 
-**Поля:** `Id`, `WorkspaceId?`, `Title`, `Description`, `IsPublished`, `CreatedAt`, `CreatedBy`, `UpdatedAt`, `UpdatedBy`, `DeletedAt`  
+**Поля:** `Id`, `WorkspaceId?`, `Title`, `Description`, `IsPublished`, `StartAt?`, `EndAt?`, `CreatedAt`, `CreatedBy`, `UpdatedAt`, `UpdatedBy`, `DeletedAt`  
 **FK:** `WorkspaceId → Workspace.Id`, `CreatedBy/UpdatedBy → User.Id`
+
+> `StartAt` и `EndAt` позволяют контролировать доступ участников к опросу по времени.
 
 ### SurveyLink
 Генерируемая ссылка/QR для участия в опросе.
@@ -74,7 +76,7 @@
 
 ---
 
-## QuestionService
+## 4. QuestionService
 
 ### Question
 Вопрос опроса/теста.
@@ -88,7 +90,7 @@
 **Поля:** `Id`, `QuestionId`, `Text`, `Value`, `Order`, `ImageUrl`, `IsCorrect (nullable)`  
 **FK:** `QuestionId → Question.Id`
 
-> **Примечание:** SRP соблюдается — `IsCorrect` хранится только для тестов; для обычных опросов = `null`.
+> SRP соблюдается — `IsCorrect` хранится только для тестов; для обычных опросов = `null`.
 
 ### QuestionType (enum)
 - SingleChoice  
@@ -98,7 +100,7 @@
 
 ---
 
-## ResponseService
+## 5. ResponseService
 
 ### SurveyResponse
 Попытка пользователя пройти опрос.
@@ -111,8 +113,8 @@
 - `SubmittedAt: datetime?` — дата и время завершения опроса
 
 **Назначение:**  
-- Статус позволяет фронтенду показывать, прошёл ли участник опрос, начал ли, или время истекло.  
-- При запросе списка доступных опросов проверяется `Status` и, при необходимости, `Survey.StartAt/EndAt`.
+Статус позволяет фронтенду показывать, прошёл ли участник опрос, начал ли, или время истекло.  
+При запросе списка доступных опросов проверяется `Status` и, при необходимости, `Survey.StartAt/EndAt`.
 
 ### Answer
 Ответ пользователя на вопрос.
@@ -120,14 +122,13 @@
 **Поля:** `Id`, `SurveyResponseId`, `QuestionId`, `QuestionOptionId?`, `ValueText`  
 **FK:** `SurveyResponseId → SurveyResponse.Id`, `QuestionId → Question.Id`, `QuestionOptionId → QuestionOption.Id`
 
-> **Примечание:** не хранит правильность — определяется через `QuestionOption` при необходимости.
+> Не хранит правильность — определяется через `QuestionOption` при необходимости.
 
 ---
 
-## Взаимодействие ролей
+## 6. Взаимодействие ролей
 
-| Роль               | Создание опроса | Ответы на вопросы | Просмотр статистики| Просмотр своих пройденных опросов| Управление Workspace |
-|-------------------|----------------|-----------------|--------------------|--------------------|--------------------|
-| Составитель опроса | ✅              | ❌               | ✅                  |❌               | ✅                 |
-| Участник опроса    | ❌              | ✅               | ❌                  |✅               | ❌                 |
-
+| Роль               | Создание опроса | Ответы на вопросы | Просмотр результатов | Управление Workspace |
+|-------------------|----------------|-----------------|--------------------|--------------------|
+| Составитель опроса | Да             | Нет              | Да                 | Да                 |
+| Участник опроса    | Нет            | Да               | Нет                | Нет                |
