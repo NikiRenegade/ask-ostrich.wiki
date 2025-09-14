@@ -1,5 +1,5 @@
 # Domain Model UML
-<img width="927" height="1116" alt="Ask Ostrich" src="https://github.com/user-attachments/assets/46c887c4-b084-4441-80e7-30bfe4dc2cf7" />
+<img width="927" height="1116" alt="Ask Ostrich" src="https://github.com/user-attachments/assets/4e1f3f8b-5a4e-4a83-a124-6a90d40814da" />
 
 
 # Полное описание доменной модели
