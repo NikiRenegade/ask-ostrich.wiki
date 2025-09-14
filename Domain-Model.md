@@ -103,8 +103,16 @@
 ### SurveyResponse
 Попытка пользователя пройти опрос.
 
-**Поля:** `Id`, `SurveyId`, `ParticipantId?`, `SubmittedAt`  
-**FK:** `SurveyId → Survey.Id`, `ParticipantId → User.Id`
+**Поля:**  
+- `Id: UUID` — PK  
+- `SurveyId: UUID` — FK на Survey  
+- `ParticipantId: UUID?` — FK на User  
+- `Status: enum { InProgress, Submitted, Expired }` — текущий статус попытки  
+- `SubmittedAt: datetime?` — дата и время завершения опроса
+
+**Назначение:**  
+- Статус позволяет фронтенду показывать, прошёл ли участник опрос, начал ли, или время истекло.  
+- При запросе списка доступных опросов проверяется `Status` и, при необходимости, `Survey.StartAt/EndAt`.
 
 ### Answer
 Ответ пользователя на вопрос.
