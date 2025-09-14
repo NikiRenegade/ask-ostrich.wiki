@@ -1,9 +1,10 @@
 # Domain Model UML
-<img width="927" height="1103" alt="Ask Ostrich" src="https://github.com/user-attachments/assets/be3d15c6-3ca3-4e65-8786-b4f2ac1c16a6" />
+<img width="927" height="1116" alt="Ask Ostrich" src="https://github.com/user-attachments/assets/46c887c4-b084-4441-80e7-30bfe4dc2cf7" />
 
-#  Полное описание доменной модели
 
-## SecurityService
+# 📌 Полное описание доменной модели (обновлённое)
+
+## 1️⃣ SecurityService
 
 ### User
 Хранит информацию о пользователе.
@@ -30,7 +31,7 @@
 
 ---
 
-## WorkspaceService
+## 2️⃣ WorkspaceService
 
 ### Workspace
 Рабочее пространство для организации опросов.
@@ -38,15 +39,26 @@
 **Поля:** `Id`, `Name`, `CreatedAt`, `CreatedBy`, `UpdatedAt`, `UpdatedBy`, `DeletedAt`  
 **FK:** `CreatedBy/UpdatedBy → User.Id`
 
-### WorkspaceUser
+### Workspace
 Связь пользователя с Workspace.
 
 - **PK:** `(WorkspaceId, UserId)`
 - **FK:** `WorkspaceId → Workspace.Id`, `UserId → User.Id`
 
+### WorkspaceSurveyAccess
+Управляет, какие участники Workspace могут видеть конкретные Survey.
+
+- **Поля:**  
+  - `WorkspaceId: UUID` — FK на Workspace  
+  - `SurveyId: UUID` — FK на Survey  
+  - `UserId: UUID` — FK на User  
+- **PK:** `(WorkspaceId, SurveyId, UserId)`  
+- **Назначение:** при запросе списка опросов система проверяет наличие записи, чтобы показать участнику только доступные опросы.  
+- **Примечание:** SRP соблюдается — отвечает только за доступ, не за ответы или результаты.
+
 ---
 
-## SurveyService
+## 3️⃣ SurveyService
 
 ### Survey
 Опрос или тест, может быть личным (`WorkspaceId=null`) или в Workspace.
@@ -62,7 +74,7 @@
 
 ---
 
-## QuestionService
+## 4️⃣ QuestionService
 
 ### Question
 Вопрос опроса/теста.
@@ -86,7 +98,7 @@
 
 ---
 
-## ResponseService
+## 5️⃣ ResponseService
 
 ### SurveyResponse
 Попытка пользователя пройти опрос.
@@ -104,7 +116,7 @@
 
 ---
 
-## Взаимодействие ролей
+## 6️⃣ Взаимодействие ролей
 
 | Роль               | Создание опроса | Ответы на вопросы | Просмотр результатов | Управление Workspace |
 |-------------------|----------------|-----------------|--------------------|--------------------|
