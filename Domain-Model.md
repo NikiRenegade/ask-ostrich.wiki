@@ -1,9 +1,9 @@
 # Domain Model UML
 <img width="927" height="1103" alt="Ask Ostrich" src="https://github.com/user-attachments/assets/be3d15c6-3ca3-4e65-8786-b4f2ac1c16a6" />
 
-# 📌 Полное описание доменной модели
+#  Полное описание доменной модели
 
-## 1️⃣ SecurityService
+## SecurityService
 
 ### User
 Хранит информацию о пользователе.
@@ -30,7 +30,7 @@
 
 ---
 
-## 2️⃣ WorkspaceService
+## WorkspaceService
 
 ### Workspace
 Рабочее пространство для организации опросов.
@@ -47,7 +47,7 @@
 
 ---
 
-## 3️⃣ SurveyService
+## SurveyService
 
 ### Survey
 Опрос или тест, может быть личным (`WorkspaceId=null`) или в Workspace.
@@ -63,7 +63,7 @@
 
 ---
 
-## 4️⃣ QuestionService
+## QuestionService
 
 ### Question
 Вопрос опроса/теста.
@@ -87,7 +87,7 @@
 
 ---
 
-## 5️⃣ ResponseService
+## ResponseService
 
 ### SurveyResponse
 Попытка пользователя пройти опрос.
@@ -105,7 +105,7 @@
 
 ---
 
-## 6️⃣ Взаимодействие ролей
+## Взаимодействие ролей
 
 | Роль               | Создание опроса | Ответы на вопросы | Просмотр результатов | Управление Workspace |
 |-------------------|----------------|-----------------|--------------------|--------------------|
