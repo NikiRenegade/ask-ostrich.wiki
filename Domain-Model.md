@@ -1,0 +1,114 @@
+# Domain Model UML
+<img width="927" height="1103" alt="Ask Ostrich" src="https://github.com/user-attachments/assets/be3d15c6-3ca3-4e65-8786-b4f2ac1c16a6" />
+
+# 📌 Полное описание доменной модели
+
+## 1️⃣ SecurityService
+
+### User
+Хранит информацию о пользователе.
+
+**Поля:**
+- `Id: UUID` — PK, уникальный идентификатор
+- `UserName: string` — обязательное, до 256 символов
+- `Email: string` — обязательное, до 256 символов
+- `PhoneNumber: string` — необязательное
+- `FirstName: string` — обязательное, 1–150 символов
+- `LastName: string` — обязательное, 1–150 символов
+
+**Назначение:** участвует в опросах, может быть составителем опроса, хранит свои результаты.
+
+### UserRole
+Связывает пользователя с его ролями.
+
+- **PK:** `(UserId, Role)`
+- **FK:** `UserId → User.Id`
+
+**Роли:**
+- **Составитель опроса** — создаёт, редактирует и публикует опросы; добавляет вопросы и варианты; просматривает результаты своих опросов.
+- **Участник опроса** — отвечает на вопросы; не имеет доступа к редактированию вопросов и просмотру чужих результатов.
+
+---
+
+## 2️⃣ WorkspaceService
+
+### Workspace
+Рабочее пространство для организации опросов.
+
+**Поля:** `Id`, `Name`, `CreatedAt`, `CreatedBy`, `UpdatedAt`, `UpdatedBy`, `DeletedAt`  
+**FK:** `CreatedBy/UpdatedBy → User.Id`
+
+### WorkspaceUser
+Связь пользователя с Workspace.
+
+- **PK:** `(WorkspaceId, UserId)`
+- **FK:** `WorkspaceId → Workspace.Id`, `UserId → User.Id`
+- Поле `Role` — роль пользователя в Workspace (например, модератор, участник).
+
+---
+
+## 3️⃣ SurveyService
+
+### Survey
+Опрос или тест, может быть личным (`WorkspaceId=null`) или в Workspace.
+
+**Поля:** `Id`, `WorkspaceId?`, `Title`, `Description`, `IsPublished`, `CreatedAt`, `CreatedBy`, `UpdatedAt`, `UpdatedBy`, `DeletedAt`  
+**FK:** `WorkspaceId → Workspace.Id`, `CreatedBy/UpdatedBy → User.Id`
+
+### SurveyLink
+Генерируемая ссылка/QR для участия в опросе.
+
+**Поля:** `Id`, `SurveyId`, `ShortUrl`, `QrCodeUrl`, `CreatedAt`  
+**FK:** `SurveyId → Survey.Id`
+
+---
+
+## 4️⃣ QuestionService
+
+### Question
+Вопрос опроса/теста.
+
+**Поля:** `Id`, `SurveyId`, `Text`, `Order`, `Type: QuestionType`, `CreatedAt`, `CreatedBy`, `UpdatedAt`, `UpdatedBy`, `DeletedAt`  
+**FK:** `SurveyId → Survey.Id`, `CreatedBy/UpdatedBy → User.Id`
+
+### QuestionOption
+Вариант ответа.
+
+**Поля:** `Id`, `QuestionId`, `Text`, `Value`, `Order`, `ImageUrl`, `IsCorrect (nullable)`  
+**FK:** `QuestionId → Question.Id`
+
+> **Примечание:** SRP соблюдается — `IsCorrect` хранится только для тестов; для обычных опросов = `null`.
+
+### QuestionType (enum)
+- SingleChoice  
+- MultipleChoice  
+- Dropdown  
+- FreeText
+
+---
+
+## 5️⃣ ResponseService
+
+### SurveyResponse
+Попытка пользователя пройти опрос.
+
+**Поля:** `Id`, `SurveyId`, `ParticipantId?`, `SubmittedAt`  
+**FK:** `SurveyId → Survey.Id`, `ParticipantId → User.Id`
+
+### Answer
+Ответ пользователя на вопрос.
+
+**Поля:** `Id`, `SurveyResponseId`, `QuestionId`, `QuestionOptionId?`, `ValueText`  
+**FK:** `SurveyResponseId → SurveyResponse.Id`, `QuestionId → Question.Id`, `QuestionOptionId → QuestionOption.Id`
+
+> **Примечание:** не хранит правильность — определяется через `QuestionOption` при необходимости.
+
+---
+
+## 6️⃣ Взаимодействие ролей
+
+| Роль               | Создание опроса | Ответы на вопросы | Просмотр результатов | Управление Workspace |
+|-------------------|----------------|-----------------|--------------------|--------------------|
+| Составитель опроса | ✅              | ❌               | ✅                  | ✅                 |
+| Участник опроса    | ❌              | ✅               | ❌                  | ❌                 |
+
