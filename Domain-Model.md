@@ -59,7 +59,7 @@
 
 ---
 
-## 3. SurveyService
+## 3. SurveyManageService
 
 ### Survey
 Опрос или тест, может быть личным (`WorkspaceId=null`) или в Workspace.
